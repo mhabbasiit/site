@@ -173,21 +173,6 @@ section{padding-block:104px 0}
 .chips li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.93rem;font-weight:500}
 .chips li a{color:var(--accent)}
 @media (max-width:820px){#about .grid{grid-template-columns:minmax(0,1fr)}.projects{padding:22px;grid-template-columns:minmax(0,1fr);gap:20px}}
-.pubs .th{cursor:zoom-in}
-.pubs .th:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-dialog.pd{border:0;padding:0;border-radius:18px;overflow:hidden;width:min(880px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);background:var(--bg);color:var(--ink)}
-dialog.pd::backdrop{background:rgba(10,8,12,.78)}
-dialog.pd .pimg{display:block;width:auto;height:auto;max-width:100%;max-height:58vh;margin:0 auto;padding-top:48px;background:transparent}
-dialog.pd{background-image:linear-gradient(var(--soft),var(--soft));background-repeat:no-repeat;background-size:100% 48px}
-dialog.pd .pbody{padding:22px 26px 26px;display:grid;gap:8px}
-dialog.pd .pv{font-family:var(--display);font-weight:700;color:var(--accent);font-size:.95rem}
-dialog.pd h3{font-size:1.25rem;line-height:1.25}
-dialog.pd .pa{color:var(--muted);font-size:.93rem}
-dialog.pd .pa b{color:var(--ink);font-weight:600}
-dialog.pd .pl{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-dialog.pd .pl a{border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:600;font-size:.9rem}
-dialog.pd .pl a:hover{border-color:var(--accent);text-decoration:none}
-dialog.pd .px{position:absolute;top:12px;right:12px;font:600 .85rem var(--body);color:#F4F0F6;background:rgba(21,16,26,.78);border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
 .vbtn{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
 .vbtn::before{content:"\25B6\FE0E";font-size:.7em;margin-right:6px}
 .vbtn:hover{text-decoration:underline;text-underline-offset:3px}
@@ -517,42 +502,6 @@ section.band{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-pa
     </ul>
   </footer>
 </div>
-
-<dialog class="pd" id="pd" aria-label="Publication details">
-  <button type="button" class="px" id="pdClose">Close</button>
-  <img class="pimg" id="pdImg" alt="">
-  <div class="pbody">
-    <p class="pv" id="pdVenue"></p>
-    <h3 id="pdTitle"></h3>
-    <p class="pa" id="pdAuthors"></p>
-    <div class="pl" id="pdLinks"></div>
-  </div>
-</dialog>
-
-<script>
-(function(){
-  var d=document.getElementById('pd'); if(!d||!d.showModal) return;
-  var img=document.getElementById('pdImg');
-  document.querySelectorAll('.pubs .th').forEach(function(th){
-    th.setAttribute('role','button'); th.setAttribute('tabindex','0');
-    var li=th.closest('li'), t=li.querySelector('.t');
-    th.setAttribute('aria-label','Open details: '+(t?t.textContent:''));
-    function open(){
-      var i=th.querySelector('img'), v=li.querySelector('.v'), a=li.querySelector('.a'), l=li.querySelector('.l');
-      if(i){img.src=i.currentSrc||i.src; img.hidden=false} else {img.removeAttribute('src'); img.hidden=true}
-      document.getElementById('pdVenue').textContent=v?v.textContent.replace(/\s+/g,' ').trim():'';
-      document.getElementById('pdTitle').textContent=t?t.textContent:'';
-      document.getElementById('pdAuthors').innerHTML=a?a.innerHTML:'';
-      document.getElementById('pdLinks').innerHTML=l?l.innerHTML:'';
-      d.showModal();
-    }
-    th.addEventListener('click',open);
-    th.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();open()} });
-  });
-  document.getElementById('pdClose').addEventListener('click',function(){d.close()});
-  d.addEventListener('click',function(e){ if(e.target===d) d.close() });
-})();
-</script>
 
 <dialog class="vd" id="vd" aria-label="Video player">
   <div class="bar"><span id="vdTitle"></span><button type="button" id="vdClose">Close</button></div>
