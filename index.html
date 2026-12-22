@@ -281,6 +281,13 @@ section.band{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-pa
   .feature{padding:22px;gap:22px}
   #about .facts{padding:22px}
 }
+
+/* card links as small outlined pills (publication rows keep plain text links) */
+.links{gap:8px;margin-top:16px}
+.links a,.links .vbtn{display:inline-block;border:1.5px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:999px;padding:5px 14px;font-size:.86rem;font-weight:600;line-height:1.4;color:var(--accent);background:transparent;text-decoration:none;transition:border-color .15s ease,background .15s ease}
+.links a:hover,.links .vbtn:hover{border-color:var(--accent);text-decoration:none}
+.feature .links a{border-color:var(--hero-line);color:var(--hero-ink)}
+.feature .links a:hover{border-color:var(--hero-accent)}
 </style>
 
 <div class="top">
