@@ -75,6 +75,13 @@ section{padding-block:104px 0}
 .grants li span{display:block;font-size:.93rem}
 .grants li small{display:block;color:var(--muted);font-size:.85rem}
 
+.wins{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.wins li{background:var(--soft);border-radius:16px;padding:24px 22px}
+.wins b{display:block;font-family:var(--display);font-size:1.25rem;line-height:1.2}
+.wins span{display:block;margin-top:8px;color:var(--muted);font-size:.9rem;line-height:1.45}
+.card .eyebrow+h3{margin-top:8px}
+@media (max-width:820px){.wins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.wins{grid-template-columns:minmax(0,1fr)}}
 .pubs{list-style:none;margin:0;padding:0}
 .pubs li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:baseline;padding-block:16px;border-top:1px solid var(--line)}
 .pubs li:last-child{border-bottom:1px solid var(--line)}
@@ -144,7 +151,7 @@ section{padding-block:104px 0}
     <div><strong>9+</strong><span>papers in the last 2 years, including NeurIPS, CVPR, and ICML</span></div>
     <div><strong>100,000+</strong><span>brain images preprocessed with my pipelines</span></div>
     <div><strong>56,900+</strong><span>question-answer pairs in the NeuroQA benchmark</span></div>
-    <div><strong>$75,000</strong><span>Google research grant won in 2026</span></div>
+    <div><strong>3</strong><span>open-source MRI pipelines, released with DOIs</span></div>
   </div>
 
   <section id="work">
@@ -221,18 +228,28 @@ section{padding-block:104px 0}
     </div>
   </section>
 
-  <section id="grants">
-    <div class="grants">
-      <div class="total">
-        <p class="eyebrow">Grants</p>
-        <h2>Research grants I won in 2026</h2>
-      </div>
-      <ul>
-        <li><b>$75,000</b><span>Google</span><small>Google Cloud research grant</small></li>
-        <li><b>$20,000</b><span>Stanford HAI</span><small>Google Cloud research grant</small></li>
-        <li><b>$9,000</b><span>Stanford University</span><small>Cloud research credits, March</small></li>
-        <li><b>$9,000</b><span>Stanford University</span><small>Cloud research credits, August</small></li>
-      </ul>
+  <section id="roles">
+    <div class="head">
+      <p class="eyebrow">Roles and projects</p>
+      <h2>Where I contribute at Stanford</h2>
+    </div>
+    <div class="grid tight">
+      <article class="card">
+        <p class="eyebrow">Stanford AITC</p>
+        <h3>Core &amp; Workgroup Investigator</h3>
+        <p class="d">The Stanford Artificial Intelligence and Technology Collaboratory is a national center for AI in aging research. I support its data and AI work and built its website.</p>
+        <div class="links"><a href="https://suaitc.stanford.edu">suaitc.stanford.edu</a></div>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Stanford HAI Hoffman-Yee project</p>
+        <h3>Lead technical contributor, Brain World Model</h3>
+        <p class="d">I lead data standardization, large-scale preprocessing, and compute infrastructure for a team of 15+ collaborators.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Aging and dementia</p>
+        <h3>Brain health across the lifespan</h3>
+        <p class="d">I lead the structural MRI part of a lifespan brain charting project and contribute to several NIH-funded studies on aging.</p>
+      </article>
     </div>
   </section>
 
@@ -254,6 +271,19 @@ section{padding-block:104px 0}
     </ul>
   </section>
 
+  <section id="grants">
+    <div class="head">
+      <p class="eyebrow">Recent grant wins</p>
+      <h2>Research grants I won in 2026</h2>
+    </div>
+    <ul class="wins">
+      <li><b>Google</b><span>Google Cloud research grant</span></li>
+      <li><b>Stanford HAI</b><span>Google Cloud research grant through Stanford HAI</span></li>
+      <li><b>Stanford University</b><span>Cloud research credits, March 2026</span></li>
+      <li><b>Stanford University</b><span>Cloud research credits, August 2026</span></li>
+    </ul>
+  </section>
+
   <section id="about">
     <div class="head">
       <p class="eyebrow">About</p>
@@ -268,11 +298,11 @@ section{padding-block:104px 0}
     </div>
     <div class="facts">
       <div>
-        <h3>Roles</h3>
+        <h3>Service</h3>
         <ul>
-          <li>Core &amp; Workgroup Investigator<small><a href="https://suaitc.stanford.edu">Stanford AITC</a>, a national center for AI in aging</small></li>
           <li>Organizer, AIM-NeurIPS 2026<small>NeurIPS workshop</small></li>
           <li>Reviewer<small>ICLR, NeurIPS, MICCAI</small></li>
+          <li>Course assistant<small>Two Stanford AI courses</small></li>
         </ul>
       </div>
       <div>
