@@ -47,8 +47,8 @@ p{margin:0}
 .titles b{font-weight:600}
 .titles span{color:var(--muted)}
 .titles span::before{content:"· "}
-#roles .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 36px}
-#roles .card h3{font-size:1.1rem}
+#about .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 36px}
+#about .card h3{font-size:1.1rem}
 .hero .lede{font-size:1.12rem;margin-top:18px;max-width:30em}
 .hero .bio{margin-top:10px;color:var(--muted);max-width:30em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -138,7 +138,7 @@ section{padding-block:104px 0}
 .pubs .v small{display:inline;margin-left:6px}
 .pubs .t{display:block}
 .pubs .l{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:.88rem;font-weight:600}
-@media (max-width:820px){.pubs li{grid-template-columns:96px minmax(0,1fr);gap:14px}#roles .grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.pubs li{grid-template-columns:96px minmax(0,1fr);gap:14px}#about .grid{grid-template-columns:minmax(0,1fr)}}
 
 /* v2: dark hero band with an animated brain network */
 :root{--hero-bg:#15101A; --hero-ink:#F4F0F6; --hero-muted:#B3A9BB; --hero-line:#342B3B; --hero-accent:#F08A98}
@@ -158,14 +158,15 @@ section{padding-block:104px 0}
 .brain{display:block;width:100%;max-width:100%;aspect-ratio:1/1;justify-self:center}
 .stats{border-top:0;margin-top:8px}
 .about .duo{display:grid;gap:16px}
-#roles .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
-.projects{background:var(--soft);border-radius:16px;padding:30px 32px;margin-bottom:52px}
+#about .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
+.projects{background:var(--soft);border-radius:16px;padding:30px 32px;margin-block:56px 52px}
+#about .facts{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
 .projects h3{font-size:1.3rem}
 .projects .d{margin-top:8px;color:var(--muted)}
 .chips{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .chips li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.93rem;font-weight:500}
 .chips li a{color:var(--accent)}
-@media (max-width:820px){#roles .grid{grid-template-columns:minmax(0,1fr)}.projects{padding:22px}}
+@media (max-width:820px){#about .grid{grid-template-columns:minmax(0,1fr)}.projects{padding:22px}}
 .vbtn{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
 .vbtn::before{content:"\25B6\FE0E";font-size:.7em;margin-right:6px}
 .vbtn:hover{text-decoration:underline;text-underline-offset:3px}
@@ -311,10 +312,20 @@ dialog.vd .bar button{font:600 .85rem var(--body);color:#F4F0F6;background:trans
     </div>
   </section>
 
-  <section id="roles">
+  <section id="about">
     <div class="head">
-      <p class="eyebrow">Roles and projects</p>
+      <p class="eyebrow">About</p>
       <h2>What I do at Stanford</h2>
+    </div>
+    <div class="about">
+      <div class="duo">
+        <img class="media" src="img/talk-neuroqa.jpg" alt="Mohammad H. Abbasi at a podium presenting NeuroQA at Stanford">
+        <img class="media" src="img/talk-reasoning.jpg" alt="A full lecture hall with a slide titled What Do We Mean by Reasoning, Mohammad H. Abbasi presenting">
+      </div>
+      <div>
+        <p>For nearly three years I have been a Senior Data Scientist at the Stanford Translational AI Lab, where I work with Prof. Ehsan Adeli on AI for neuroscience and healthcare.</p>
+        <p class="muted">I run all data work in the lab, from preprocessing and harmonization to data management. My research covers benchmarks, reasoning methods, and agentic AI for medical images.</p>
+      </div>
     </div>
     <div class="projects">
       <h3>Health AI and neuroimaging projects</h3>
@@ -360,6 +371,31 @@ dialog.vd .bar button{font:600 .85rem var(--body);color:#F4F0F6;background:trans
         <div class="links"><a href="https://ml4n.stanford.edu" target="_blank" rel="noopener">ML for Neuroimaging</a><a href="https://web.stanford.edu/class/psyc180/" target="_blank" rel="noopener">AI in Medicine and Healthcare Ventures</a></div>
       </article>
     </div>
+    <div class="facts">
+      <div>
+        <h3>Service</h3>
+        <ul>
+          <li>Organizer, AIM-NeurIPS 2026<small>NeurIPS workshop</small></li>
+          <li>Reviewer<small>ICLR, NeurIPS, MICCAI</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Experience</h3>
+        <ul>
+          <li>Senior Data Scientist, Stanford<small>2024 to now</small></li>
+          <li>Software Analyst and Developer, Meta<small>2023 to 2024</small></li>
+          <li>Data Scientist and Software Engineer<small>2011 to 2022, Tehran, Iran</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <ul>
+          <li>Ph.D., Information Technology Management</li>
+          <li>M.Sc., Information Technology Engineering</li>
+          <li>B.Eng., Information Technology Engineering</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="publications">
@@ -399,48 +435,6 @@ dialog.vd .bar button{font:600 .85rem var(--body);color:#F4F0F6;background:trans
       <li><b>Stanford University</b><span>Cloud research credits, March 2026</span></li>
       <li><b>Stanford University</b><span>Cloud research credits, August 2026</span></li>
     </ul>
-  </section>
-
-  <section id="about">
-    <div class="head">
-      <p class="eyebrow">About</p>
-      <h2>Nearly three years at Stanford</h2>
-    </div>
-    <div class="about">
-      <div class="duo">
-        <img class="media" src="img/talk-neuroqa.jpg" alt="Mohammad H. Abbasi at a podium presenting NeuroQA at Stanford">
-        <img class="media" src="img/talk-reasoning.jpg" alt="A full lecture hall with a slide titled What Do We Mean by Reasoning, Mohammad H. Abbasi presenting">
-      </div>
-      <div>
-        <p>I am a Senior Data Scientist at the Stanford Translational AI Lab, where I work with Prof. Ehsan Adeli on AI for neuroscience and healthcare.</p>
-        <p class="muted">I run all data work in the lab, from preprocessing and harmonization to data management. My research covers benchmarks, reasoning methods, and agentic AI for medical images.</p>
-      </div>
-    </div>
-    <div class="facts">
-      <div>
-        <h3>Service</h3>
-        <ul>
-          <li>Organizer, AIM-NeurIPS 2026<small>NeurIPS workshop</small></li>
-          <li>Reviewer<small>ICLR, NeurIPS, MICCAI</small></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Experience</h3>
-        <ul>
-          <li>Senior Data Scientist, Stanford<small>2024 to now</small></li>
-          <li>Software Analyst and Developer, Meta<small>2023 to 2024</small></li>
-          <li>Data Scientist and Software Engineer<small>2011 to 2022, Tehran, Iran</small></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Education</h3>
-        <ul>
-          <li>Ph.D., Information Technology Management</li>
-          <li>M.Sc., Information Technology Engineering</li>
-          <li>B.Eng., Information Technology Engineering</li>
-        </ul>
-      </div>
-    </div>
   </section>
 
   <footer class="contact" id="contact">
