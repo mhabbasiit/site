@@ -159,15 +159,16 @@ section{padding-block:104px 0}
 .stats{border-top:0;margin-top:8px}
 .projects .duo{display:grid;gap:16px}
 #about .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
-.projects{background:var(--soft);border-radius:16px;padding:32px;margin-block:0 52px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center}
-.projects .ptext{min-width:0}
+.projects{background:var(--soft);border-radius:16px;padding:32px;margin-block:0 52px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px 40px;align-items:center}
+.projects .phead{grid-column:1/-1}
+.projects .chips{margin:0}
 #about .facts{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
 .projects h3{font-size:1.3rem}
 .projects .d{margin-top:8px;color:var(--muted)}
 .chips{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .chips li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.93rem;font-weight:500}
 .chips li a{color:var(--accent)}
-@media (max-width:820px){#about .grid{grid-template-columns:minmax(0,1fr)}.projects{padding:22px;grid-template-columns:minmax(0,1fr);gap:22px}}
+@media (max-width:820px){#about .grid{grid-template-columns:minmax(0,1fr)}.projects{padding:22px;grid-template-columns:minmax(0,1fr);gap:20px}}
 .vbtn{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
 .vbtn::before{content:"\25B6\FE0E";font-size:.7em;margin-right:6px}
 .vbtn:hover{text-decoration:underline;text-underline-offset:3px}
@@ -319,9 +320,14 @@ dialog.vd .bar button{font:600 .85rem var(--body);color:#F4F0F6;background:trans
       <h2>What I do at Stanford</h2>
     </div>
     <div class="projects">
-      <div class="ptext">
-      <h3>Health AI, multimodal ML, and neuroimaging projects</h3>
+      <div class="phead">
+        <h3>Health AI, multimodal ML, and neuroimaging projects</h3>
       <p class="d">These are the projects I lead or work on at Stanford.</p>
+      </div>
+      <div class="duo">
+        <img class="media" src="img/talk-neuroqa.jpg" alt="Mohammad H. Abbasi at a podium presenting NeuroQA at Stanford">
+        <img class="media" src="img/talk-reasoning.jpg" alt="A full lecture hall with a slide titled What Do We Mean by Reasoning, Mohammad H. Abbasi presenting">
+      </div>
       <ul class="chips">
         <li><a href="https://neuroqa.stanford.edu" target="_blank" rel="noopener">NeuroQA benchmark</a></li>
         <li><a href="https://neuroqa.stanford.edu/evareason" target="_blank" rel="noopener">EVA-Reason</a></li>
@@ -336,11 +342,6 @@ dialog.vd .bar button{font:600 .85rem var(--body);color:#F4F0F6;background:trans
         <li>Aging and dementia studies</li>
         <li><a href="https://stai.stanford.edu/bwm/" target="_blank" rel="noopener">Brain World Model</a></li>
       </ul>
-      </div>
-      <div class="duo">
-        <img class="media" src="img/talk-neuroqa.jpg" alt="Mohammad H. Abbasi at a podium presenting NeuroQA at Stanford">
-        <img class="media" src="img/talk-reasoning.jpg" alt="A full lecture hall with a slide titled What Do We Mean by Reasoning, Mohammad H. Abbasi presenting">
-      </div>
     </div>
     <div class="grid tight">
       <article class="card">
