@@ -158,6 +158,14 @@ section{padding-block:104px 0}
 .brain{display:block;width:100%;max-width:100%;aspect-ratio:1/1;justify-self:center}
 .stats{border-top:0;margin-top:8px}
 .about .duo{display:grid;gap:16px}
+#roles .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
+.projects{background:var(--soft);border-radius:16px;padding:30px 32px;margin-bottom:52px}
+.projects h3{font-size:1.3rem}
+.projects .d{margin-top:8px;color:var(--muted)}
+.chips{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.93rem;font-weight:500}
+.chips li a{color:var(--accent)}
+@media (max-width:820px){#roles .grid{grid-template-columns:minmax(0,1fr)}.projects{padding:22px}}
 .vbtn{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
 .vbtn::before{content:"\25B6\FE0E";font-size:.7em;margin-right:6px}
 .vbtn:hover{text-decoration:underline;text-underline-offset:3px}
@@ -306,7 +314,25 @@ dialog.vd .bar button{font:600 .85rem var(--body);color:#F4F0F6;background:trans
   <section id="roles">
     <div class="head">
       <p class="eyebrow">Roles and projects</p>
-      <h2>Where I contribute at Stanford</h2>
+      <h2>What I do at Stanford</h2>
+    </div>
+    <div class="projects">
+      <h3>Health AI and neuroimaging projects</h3>
+      <p class="d">These are the projects I lead or work on at Stanford.</p>
+      <ul class="chips">
+        <li><a href="https://neuroqa.stanford.edu" target="_blank" rel="noopener">NeuroQA benchmark</a></li>
+        <li><a href="https://neuroqa.stanford.edu/evareason" target="_blank" rel="noopener">EVA-Reason</a></li>
+        <li><a href="https://papers.miccai.org/miccai-2026-sat/paper/MLCN_2026_007.pdf" target="_blank" rel="noopener">SARAR</a></li>
+        <li>Post-training for vision-language models</li>
+        <li>Brain MRI foundation models</li>
+        <li>Lifespan brain charting</li>
+        <li>Multi-site harmonization</li>
+        <li><a href="#software">MRI processing pipelines</a></li>
+        <li>Mental health screening AI</li>
+        <li><a href="https://nps.stanford.edu" target="_blank" rel="noopener">Neuropsychiatric Symptoms Project</a></li>
+        <li>Aging and dementia studies</li>
+        <li><a href="https://stai.stanford.edu/bwm/" target="_blank" rel="noopener">Brain World Model</a></li>
+      </ul>
     </div>
     <div class="grid tight">
       <article class="card">
@@ -328,21 +354,10 @@ dialog.vd .bar button{font:600 .85rem var(--body);color:#F4F0F6;background:trans
         <div class="links"><a href="https://stai.stanford.edu/bwm/" target="_blank" rel="noopener">Project page</a></div>
       </article>
       <article class="card">
-        <p class="eyebrow">Health AI</p>
-        <h3>Health AI projects</h3>
-        <p class="d">My work is part of health AI. I contribute to NIH-funded projects across brain health, aging, mental health, and movement analysis. I also lead a multimodal AI project for mental health screening and support the Neuropsychiatric Symptoms Project.</p>
-        <div class="links"><a href="https://nps.stanford.edu" target="_blank" rel="noopener">nps.stanford.edu</a></div>
-      </article>
-      <article class="card">
-        <p class="eyebrow">Teaching</p>
-        <h3>Graduate Course Assistant</h3>
-        <p class="d">Since 2024 I have supported two Stanford courses: Machine Learning for Neuroimaging, and Artificial Intelligence in Medicine and Healthcare Ventures.</p>
+        <p class="eyebrow">Teaching and mentoring</p>
+        <h3>Graduate Course Assistant and mentor</h3>
+        <p class="d">Since 2024 I have supported two Stanford courses, and I guide Stanford students in data curation, AI model development, and research practice.</p>
         <div class="links"><a href="https://ml4n.stanford.edu" target="_blank" rel="noopener">ML for Neuroimaging</a><a href="https://web.stanford.edu/class/psyc180/" target="_blank" rel="noopener">AI in Medicine and Healthcare Ventures</a></div>
-      </article>
-      <article class="card">
-        <p class="eyebrow">Mentorship</p>
-        <h3>Mentoring students</h3>
-        <p class="d">I guide Stanford students in data curation, preprocessing, AI model development, and research practice.</p>
       </article>
     </div>
   </section>
