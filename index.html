@@ -10,7 +10,7 @@
 </head>
 <body>
 <title>Mohammad H. Abbasi</title>
-<meta name="claude:search" content="Personal website of Mohammad H. Abbasi, Ph.D., Senior Data Scientist at the Stanford Translational AI Lab. A clean single-page portfolio and online resume showing his neuroimaging AI work (NeuroQA, EVA-Reason, SARAR), the AIM-NeurIPS 2026 workshop, three open-source MRI pipelines, research grants, publications, and contact links, with photos and short videos.">
+<meta name="claude:search" content="Personal website of Mohammad H. Abbasi, Ph.D., Senior Data Scientist at the Stanford Translational AI Lab. A single-page portfolio with an animated brain-network intro and online resume showing his neuroimaging AI work (NeuroQA, EVA-Reason, SARAR), the AIM-NeurIPS 2026 workshop, three open-source MRI pipelines, research grants, publications, and contact links, with photos and short videos.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -139,9 +139,49 @@ section{padding-block:104px 0}
 .pubs .t{display:block}
 .pubs .l{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:.88rem;font-weight:600}
 @media (max-width:820px){.pubs li{grid-template-columns:96px minmax(0,1fr);gap:14px}#roles .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* v2: dark hero band with an animated brain network */
+:root{--hero-bg:#15101A; --hero-ink:#F4F0F6; --hero-muted:#B3A9BB; --hero-line:#342B3B; --hero-accent:#F08A98}
+.top{background:var(--hero-bg);color:var(--hero-ink)}
+.top .nav .name{color:var(--hero-ink)}
+.top .nav ul a{color:var(--hero-muted)}
+.top .nav ul a:hover{color:var(--hero-ink);text-decoration:none}
+.top .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding-block:36px 84px;gap:40px}
+.top .eyebrow{color:var(--hero-accent)}
+.top .hero h1{font-size:clamp(2.3rem,5vw,3.6rem);margin-top:0}
+.top .titles span{color:var(--hero-muted)}
+.top .hero .lede{color:var(--hero-muted);font-size:1.08rem}
+.top .btn{border-color:var(--hero-line);color:var(--hero-ink)}
+.top .btn.solid{background:var(--hero-accent);border-color:var(--hero-accent);color:var(--hero-bg)}
+.top .btn:hover{border-color:var(--hero-accent)}
+.top a:focus-visible{outline-color:var(--hero-accent)}
+.brain{display:block;width:100%;max-width:100%;aspect-ratio:1/1;justify-self:center}
+.stats{border-top:0;margin-top:8px}
+.about .duo{display:grid;gap:16px}
+@media (prefers-reduced-motion:no-preference){
+  .about .duo{display:block;position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden}
+  .about .duo img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;animation:swap 10s ease-in-out infinite}
+  .about .duo img:nth-child(2){animation-delay:-5s}
+  @keyframes swap{0%,42%{opacity:1;transform:scale(1)}50%,92%{opacity:0;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+}
+.card .media,.feature .media{transition:transform .35s ease}
+.card:hover .media{transform:translateY(-4px)}
+@media (prefers-reduced-motion:no-preference){
+  .intro>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .intro>*:nth-child(2){animation-delay:.08s}
+  .intro>*:nth-child(3){animation-delay:.16s}
+  .intro>*:nth-child(4){animation-delay:.24s}
+  .intro>*:nth-child(5){animation-delay:.32s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media (max-width:820px){
+  .top .hero{grid-template-columns:minmax(0,1fr);padding-block:8px 48px;gap:12px}
+  .brain{order:-1;max-width:260px;justify-self:start}
+}
 </style>
 
-<div class="wrap">
+<div class="top">
+ <div class="wrap">
   <nav class="nav" aria-label="Main">
     <a class="name" href="#top">Mohammad H. Abbasi</a>
     <ul>
@@ -154,7 +194,7 @@ section{padding-block:104px 0}
   </nav>
 
   <header class="hero" id="top">
-    <div>
+    <div class="intro">
       <h1>Mohammad H. Abbasi, Ph.D.</h1>
       <ul class="titles">
         <li><b>Senior Data Scientist</b> <span>Stanford Translational AI Lab</span></li>
@@ -168,9 +208,12 @@ section{padding-block:104px 0}
         <a class="btn" href="https://www.linkedin.com/in/mhabbasi-it/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <img class="media" src="img/talk-neuroqa.jpg" alt="Mohammad H. Abbasi at a podium presenting NeuroQA at Stanford">
+    <canvas id="brain" class="brain" role="img" aria-label="Animated network of points that assembles into the outline of a brain scan"></canvas>
   </header>
+ </div>
+</div>
 
+<div class="wrap">
   <div class="stats">
     <div><strong>14+</strong><span>publications since 2025, including NeurIPS, ICLR, CVPR, and ICML</span></div>
     <div><strong>100,000+</strong><span>brain images preprocessed with my pipelines</span></div>
@@ -341,7 +384,10 @@ section{padding-block:104px 0}
       <h2>Nearly three years at Stanford</h2>
     </div>
     <div class="about">
-      <img class="media" src="img/talk-reasoning.jpg" alt="A full lecture hall with a slide titled What Do We Mean by Reasoning, Mohammad H. Abbasi presenting">
+      <div class="duo">
+        <img class="media" src="img/talk-neuroqa.jpg" alt="Mohammad H. Abbasi at a podium presenting NeuroQA at Stanford">
+        <img class="media" src="img/talk-reasoning.jpg" alt="A full lecture hall with a slide titled What Do We Mean by Reasoning, Mohammad H. Abbasi presenting">
+      </div>
       <div>
         <p>I am a Senior Data Scientist at the Stanford Translational AI Lab, where I work with Prof. Ehsan Adeli on AI for neuroscience and healthcare.</p>
         <p class="muted">I run all data work in the lab, from preprocessing and harmonization to data management. My research covers benchmarks, reasoning methods, and agentic AI for medical images.</p>
@@ -399,6 +445,67 @@ section{padding-block:104px 0}
     var fallback=function(){var r=document.createRange();r.selectNodeContents(e);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';};
     try{navigator.clipboard.writeText(e.textContent).then(done,fallback)}catch(x){fallback()}
   });
+})();
+</script>
+<script>
+(function(){
+  var c=document.getElementById('brain'); if(!c||!c.getContext) return;
+  var x=c.getContext('2d'), reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N=190, nodes=[], edges=[], pulses=[], W=0, H=0, t0=0, running=false, seed=7;
+  function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+  // axial brain outline: two hemispheres, narrower at the front, with a midline gap
+  function inside(u,v){ // u,v in [-1,1], v=-1 is front
+    var w=0.78*(1-0.16*Math.max(0,-v))*(1-0.05*Math.max(0,v));
+    var a=(u/w), b=v/0.98; if(a*a+b*b>1) return false;
+    var gap=0.035+0.05*Math.pow(Math.abs(v),3); if(Math.abs(u)<gap && Math.abs(v)<0.93) return false;
+    return true;
+  }
+  var tries=0;
+  while(nodes.length<N && tries<20000){ tries++;
+    var u=rnd()*2-1, v=rnd()*2-1; if(!inside(u,v)) continue;
+    var ok=true; for(var i=0;i<nodes.length;i++){var d=Math.hypot(nodes[i].u-u,nodes[i].v-v); if(d<0.085){ok=false;break}}
+    if(!ok) continue;
+    var ang=rnd()*6.283, r=1.6+rnd()*0.9;
+    nodes.push({u:u,v:v,su:Math.cos(ang)*r,sv:Math.sin(ang)*r,delay:rnd()*0.9,ph:rnd()*6.283,big:rnd()<0.12});
+  }
+  for(var i=0;i<nodes.length;i++) for(var j=i+1;j<nodes.length;j++){
+    var a=nodes[i],b=nodes[j],d=Math.hypot(a.u-b.u,a.v-b.v);
+    if(d<0.19 && (a.u*b.u>0 || Math.abs(a.v)>0.9)) edges.push([i,j]);
+  }
+  // a few bridges across the midline
+  for(var k=0;k<7;k++){var v0=-0.6+k*0.2,best=null,bl=null,br=null;
+    nodes.forEach(function(n,i){var d=Math.abs(n.v-v0)+Math.abs(Math.abs(n.u)-0.12); if(n.u<0&&(bl===null||d<bl.d))bl={i:i,d:d}; if(n.u>0&&(br===null||d<br.d))br={i:i,d:d}});
+    if(bl&&br) edges.push([bl.i,br.i]);
+  }
+  function size(){var r=c.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0)}
+  function ease(p){return p<=0?0:p>=1?1:1-Math.pow(1-p,3)}
+  function pos(n,T){var p=ease((T-n.delay)/1.5), wob=reduce?0:1;
+    var u=n.su+(n.u-n.su)*p+wob*0.008*Math.sin(T*0.9+n.ph), v=n.sv+(n.v-n.sv)*p+wob*0.008*Math.cos(T*0.8+n.ph);
+    var s=Math.min(W,H)*0.46; return [W/2+u*s, H/2+v*s, p];
+  }
+  function frame(now){
+    if(!t0) t0=now; var T=reduce?99:(now-t0)/1000;
+    x.clearRect(0,0,W,H);
+    var P=nodes.map(function(n){return pos(n,T)});
+    x.lineWidth=1;
+    for(var e=0;e<edges.length;e++){var a=P[edges[e][0]],b=P[edges[e][1]],al=Math.min(a[2],b[2]); if(al<=0.02) continue;
+      x.strokeStyle='rgba(240,138,152,'+(0.22*al*al).toFixed(3)+')'; x.beginPath(); x.moveTo(a[0],a[1]); x.lineTo(b[0],b[1]); x.stroke();}
+    for(var i=0;i<P.length;i++){var p=P[i],n=nodes[i]; x.fillStyle=n.big?'rgba(240,138,152,'+(0.35+0.65*p[2]).toFixed(2)+')':'rgba(244,240,246,'+(0.25+0.6*p[2]).toFixed(2)+')';
+      x.beginPath(); x.arc(p[0],p[1],n.big?3.2:1.7,0,6.283); x.fill();}
+    if(!reduce && T>2.2){
+      if(pulses.length<6 && Math.random()<0.05) pulses.push({e:Math.floor(Math.random()*edges.length),p:0});
+      for(var k=pulses.length-1;k>=0;k--){var q=pulses[k]; q.p+=0.02; if(q.p>=1){pulses.splice(k,1);continue}
+        var a=P[edges[q.e][0]],b=P[edges[q.e][1]]; x.fillStyle='rgba(255,214,220,'+(1-Math.abs(q.p-0.5)*1.6).toFixed(2)+')';
+        x.beginPath(); x.arc(a[0]+(b[0]-a[0])*q.p,a[1]+(b[1]-a[1])*q.p,2.2,0,6.283); x.fill();}
+    }
+    if(running && !reduce) requestAnimationFrame(frame);
+  }
+  function start(){ if(running) return; running=true; requestAnimationFrame(frame) }
+  function stop(){ running=false }
+  size(); 
+  if(reduce){ running=true; frame(0); running=false; }
+  else if('IntersectionObserver' in window){ new IntersectionObserver(function(en){en[0].isIntersecting?start():stop()}).observe(c) } else start();
+  window.addEventListener('resize',function(){size(); if(reduce||!running){var r=running;running=true;frame(performance.now());running=r}});
 })();
 </script>
 
