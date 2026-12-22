@@ -161,6 +161,10 @@ section{padding-block:104px 0}
 #about .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
 .projects{background:var(--soft);border-radius:16px;padding:32px;margin-block:0 52px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px 40px;align-items:center}
 .projects .phead{grid-column:1/-1}
+@media (min-width:561px){
+  .projects h3{white-space:nowrap;font-size:clamp(1rem,2.5vw,1.3rem)}
+  #about .projects{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+}
 .projects .chips{margin:0}
 #about .facts{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
 .projects h3{font-size:1.3rem}
