@@ -190,6 +190,10 @@ dialog.pd .pl a:hover{border-color:var(--accent);text-decoration:none}
 dialog.pd .px{position:absolute;top:22px;right:22px;font:600 .85rem var(--body);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
 .totop{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--bg);cursor:pointer;z-index:20;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(22,16,26,.55);transition:transform .2s ease}
 .totop[hidden]{display:none}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;border-bottom:1px solid var(--hero-line)}
+.bar .nav{padding-block:16px}
+html{scroll-padding-top:76px}
+@media (max-width:560px){.bar .nav{padding-block:10px;gap:4px 20px}.bar .nav ul{gap:4px 16px}.bar .nav ul a{font-size:.88rem}html{scroll-padding-top:96px}}
 .totop:hover{transform:translateY(-3px)}
 .totop:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .totop svg{width:20px;height:20px}
@@ -295,7 +299,7 @@ section.band{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-pa
 .feature .links a:hover{border-color:var(--hero-accent)}
 </style>
 
-<div class="top">
+<div class="top bar">
  <div class="wrap">
   <nav class="nav" aria-label="Main">
     <a class="name" href="#top">Mohammad H. Abbasi</a>
@@ -307,7 +311,10 @@ section.band{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-pa
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
-
+ </div>
+</div>
+<div class="top">
+ <div class="wrap">
   <header class="hero" id="top">
     <div class="intro">
       <div class="who">
