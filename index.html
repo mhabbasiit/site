@@ -285,6 +285,8 @@ section.band{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-pa
   #about .facts{padding:22px}
 }
 
+.card{display:flex;flex-direction:column}
+.card .links{margin-top:auto;padding-top:16px}
 /* card links as small outlined pills (publication rows keep plain text links) */
 .links{gap:8px;margin-top:16px}
 .links a,.links .vbtn{display:inline-block;border:1.5px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:999px;padding:5px 14px;font-size:.86rem;font-weight:600;line-height:1.4;color:var(--accent);background:transparent;text-decoration:none;transition:border-color .15s ease,background .15s ease}
@@ -375,7 +377,7 @@ section.band{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-pa
       <article class="card">
         <img class="media" style="aspect-ratio:16/9" src="img/talk-sarar.jpg" alt="Mohammad H. Abbasi giving the SARAR oral talk at MICCAI 2026 in Strasbourg">
         <h3>SARAR</h3>
-        <p class="d">Shortcut-aware question answering for 3D brain MRI. Oral talk at MICCAI 2026 in Strasbourg.</p>
+        <p class="d">Shortcut-aware question answering for 3D brain MRI, with retrieval-augmented reranking. Oral talk at MICCAI 2026 in Strasbourg.</p>
         <div class="links"><a href="https://papers.miccai.org/miccai-2026-sat/paper/MLCN_2026_007.pdf" target="_blank" rel="noopener">Paper</a><button type="button" class="vbtn" data-video="vid/sarar.mp4" data-title="SARAR talk at MICCAI 2026">Video</button></div>
       </article>
       <article class="card">
