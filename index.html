@@ -128,6 +128,9 @@ section{padding-block:104px 0}
 .pubs li{grid-template-columns:150px minmax(0,1fr);align-items:start;padding-block:20px}
 .pubs .th{display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--soft)}
 .pubs .th img{display:block;width:100%;height:100%;object-fit:cover}
+.pubs li.yr{display:block;border-top:0;padding-block:28px 6px;font-family:var(--display);font-weight:700;font-size:1.3rem}
+.pubs li.yr:first-child{padding-top:0}
+.pubs li.yr+li{border-top:1px solid var(--line)}
 .pubs .v{font-size:1rem;line-height:1.2;margin-bottom:4px}
 .pubs .v small{display:inline;margin-left:6px}
 .pubs .t{display:block}
@@ -166,7 +169,7 @@ section{padding-block:104px 0}
   </header>
 
   <div class="stats">
-    <div><strong>9+</strong><span>papers in the last 2 years, including NeurIPS, CVPR, and ICML</span></div>
+    <div><strong>11</strong><span>papers since 2025, including NeurIPS, ICLR, CVPR, and ICML</span></div>
     <div><strong>100,000+</strong><span>brain images preprocessed with my pipelines</span></div>
     <div><strong>56,900+</strong><span>question-answer pairs in the NeuroQA benchmark</span></div>
     <div><strong>3</strong><span>open-source MRI pipelines, released with DOIs</span></div>
@@ -280,18 +283,23 @@ section{padding-block:104px 0}
   <section id="publications">
     <div class="head">
       <p class="eyebrow">Publications</p>
-      <h2>9+ papers in the last 2 years</h2>
+      <h2>11 papers, 2025 to 2027</h2>
     </div>
     <ul class="pubs">
+      <li class="yr">2027</li>
+      <li><span class="th"><img src="https://stai.stanford.edu/thumbs/n-afterimage-a-discrete-adapter-for-inspectable.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">ICLR <small>2027</small></p><a class="t" href="https://openreview.net/forum?id=qhy3yS1iSu">Afterimage: A Discrete Adapter for Inspectable Multimodal Fusion</a><p class="a">B. Trang, J. Zhang, <b>M. H. Abbasi</b>, L. Fei-Fei, E. Adeli</p><p class="l"><a href="https://openreview.net/forum?id=qhy3yS1iSu">Paper</a></p></div></li>
+      <li><span class="th"><img src="https://stai.stanford.edu/thumbs/n-omnimm-a-unified-language-motion-model-with-bi.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">ICLR <small>2027</small></p><a class="t" href="https://openreview.net/forum?id=no9B6rTq9l">OmniMM: A Unified Language-Motion Model with Biomechanical Skeleton Motion</a><p class="a">Y. He, J. Zhang, E. Barkataki, <b>M. H. Abbasi</b>, N. Schütz, E. Adeli</p><p class="l"><a href="https://openreview.net/forum?id=no9B6rTq9l">Paper</a></p></div></li>
+      <li><span class="th"><img src="https://stai.stanford.edu/thumbs/n-think-before-watching-planning-to-select-frame.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">WACV <small>2027</small></p><a class="t" href="https://arxiv.org/abs/2611.39331">Think Before Watching: Planning to Select Frames for Video Understanding</a><p class="a">H. Yu, Y. Zhao, <b>M. H. Abbasi</b>, J. Zhang, E. Adeli</p><p class="l"><a href="https://arxiv.org/abs/2611.39331">Paper</a><a href="https://arxiv.org/pdf/2611.39331">PDF</a></p></div></li>
+      <li class="yr">2026</li>
       <li><span class="th"><img src="https://stai.stanford.edu/thumbs/n-a-hierarchical-tokenization-framework-for-voxe.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">NeurIPS <small>2026</small></p><p class="t">A Hierarchical Tokenization Framework for Voxel-Level fMRI Representation Learning</p><p class="a">K. Singh, Y. Zhao, <b>M. H. Abbasi</b>, E. Adeli</p></div></li>
       <li><span class="th"><img src="https://stai.stanford.edu/thumbs/t010.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">CVPR <small>2026</small></p><a class="t" href="https://arxiv.org/abs/2603.25977">Diffusion MRI Transformer with a Diffusion Space Rotary Positional Embedding (D-RoPE)</a><p class="a">G. Chau Loo Kung, <b>M. H. Abbasi</b>, C. Blank, J. Zhang, A. Wang, S. Ostmeier, A. S. Chaudhari, K. M. Pohl, E. Adeli</p><p class="l"><a href="https://arxiv.org/abs/2603.25977">Paper</a><a href="https://arxiv.org/pdf/2603.25977">PDF</a></p></div></li>
-      <li><span class="th"><img src="https://stai.stanford.edu/thumbs/t041.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">ICML <small>2025</small></p><a class="t" href="https://arxiv.org/abs/2507.09031">Confounder-Free Continual Learning via Recursive Feature Normalization</a><p class="a">Y. Shah, C. Gonzalez, <b>M. H. Abbasi</b>, Q. Zhao, K. M. Pohl, E. Adeli</p><p class="l"><a href="https://arxiv.org/abs/2507.09031">Paper</a><a href="https://arxiv.org/pdf/2507.09031">PDF</a></p></div></li>
-      <li><span class="th"><img src="https://stai.stanford.edu/thumbs/n-think-before-watching-planning-to-select-frame.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">WACV <small>2027</small></p><p class="t">Think Before Watching: Planning to Select Frames for Video Understanding</p><p class="a">H. Yu, Y. Zhao, <b>M. H. Abbasi</b>, J. Zhang, E. Adeli</p></div></li>
       <li><span class="th"><img src="https://stai.stanford.edu/thumbs/t002.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">MICCAI <small>2026 · MLCN, oral</small></p><a class="t" href="https://papers.miccai.org/miccai-2026-sat/paper/MLCN_2026_007.pdf">SARAR: Shortcut-Aware 3D Brain MRI Question Answering via Retrieval-Augmented Reranking</a><p class="a"><b>M. H. Abbasi</b>, B. Trang, S. Ghosh, F. Nerrise, Y. Mao, M. Asadi, J. Zhang, E. Adeli</p><p class="l"><a href="https://papers.miccai.org/miccai-2026-sat/paper/MLCN_2026_007.pdf">PDF</a></p></div></li>
-      <li><span class="th"><img src="https://stai.stanford.edu/thumbs/t036.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">MICCAI <small>2025 · early accept</small></p><a class="t" href="https://arxiv.org/abs/2503.03778">Generating Novel Brain Morphology by Deforming Learned Templates</a><p class="a">A. Q. Wang, F. Huang, B. Trang, W. Peng, <b>M. H. Abbasi</b>, K. M. Pohl, M. R. Sabuncu, E. Adeli</p><p class="l"><a href="https://arxiv.org/abs/2503.03778">Paper</a><a href="https://arxiv.org/pdf/2503.03778">PDF</a></p></div></li>
       <li><span class="th"><img src="https://stai.stanford.edu/thumbs/t016.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">CVPR <small>2026 · CV4Clinical</small></p><p class="t">GeoSAE: Geometric Prior-Guided Layer-Wise Sparse Autoencoder Annotation of Brain MRI Foundation Models</p><p class="a">F. Nerrise, L. Yin, <b>M. H. Abbasi</b>, K. M. Pohl, E. Adeli</p></div></li>
       <li><span class="th"><img src="img/p-eva.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">arXiv <small>2026</small></p><a class="t" href="https://arxiv.org/abs/2612.06066">EVA-Reason: Learning Adaptive Evidence Acquisition for Neuroimaging Reasoning</a><p class="a"><b>M. H. Abbasi</b>, G. Chau Loo Kung, E. Adeli</p><p class="l"><a href="https://arxiv.org/abs/2612.06066">Paper</a><a href="https://arxiv.org/pdf/2612.06066">PDF</a><a href="https://github.com/mhabbasiit/eva-reason">Code</a></p></div></li>
       <li><span class="th"><img src="img/p-neuroqa.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">arXiv <small>2026</small></p><a class="t" href="https://arxiv.org/abs/2605.20525">NeuroQA: A Shortcut-Audited Benchmark for 3D Brain MRI Visual Question Answering</a><p class="a"><b>M. H. Abbasi</b>, F. Nerrise, S. Ghosh, R. Yesiloglu, Y. Mao, B. Trang, M. Asadi, et al., E. Adeli</p><p class="l"><a href="https://arxiv.org/abs/2605.20525">Paper</a><a href="https://arxiv.org/pdf/2605.20525">PDF</a><a href="https://github.com/mhabbasiit/neuroqa">Code</a></p></div></li>
+      <li class="yr">2025</li>
+      <li><span class="th"><img src="https://stai.stanford.edu/thumbs/t041.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">ICML <small>2025</small></p><a class="t" href="https://arxiv.org/abs/2507.09031">Confounder-Free Continual Learning via Recursive Feature Normalization</a><p class="a">Y. Shah, C. Gonzalez, <b>M. H. Abbasi</b>, Q. Zhao, K. M. Pohl, E. Adeli</p><p class="l"><a href="https://arxiv.org/abs/2507.09031">Paper</a><a href="https://arxiv.org/pdf/2507.09031">PDF</a></p></div></li>
+      <li><span class="th"><img src="https://stai.stanford.edu/thumbs/t036.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><p class="v">MICCAI <small>2025 · early accept</small></p><a class="t" href="https://arxiv.org/abs/2503.03778">Generating Novel Brain Morphology by Deforming Learned Templates</a><p class="a">A. Q. Wang, F. Huang, B. Trang, W. Peng, <b>M. H. Abbasi</b>, K. M. Pohl, M. R. Sabuncu, E. Adeli</p><p class="l"><a href="https://arxiv.org/abs/2503.03778">Paper</a><a href="https://arxiv.org/pdf/2503.03778">PDF</a></p></div></li>
     </ul>
   </section>
 
