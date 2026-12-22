@@ -16,14 +16,14 @@
 <style>
 /* Layout: one quiet column, white ground, a single crimson accent. One card pattern (media, title, one sentence, links) repeated; everything else is plain text with generous space. */
 :root{
-  --bg:#FFFFFF; --soft:#F6F4F7; --ink:#16141A; --muted:#6A6570; --line:#ECE9EF; --accent:#9B1B30;
+  --bg:#FFFFFF; --soft:#F6F4F7; --ink:#16141A; --muted:#6A6570; --line:#ECE9EF; --accent:#9B1B30; --tint:#F8ECEE;
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#131116; --soft:#1C191F; --ink:#F1EEF3; --muted:#A49DAB; --line:#2A262F; --accent:#F08A98; color-scheme:dark}
+  :root:not([data-theme="light"]){--bg:#131116; --soft:#1C191F; --ink:#F1EEF3; --muted:#A49DAB; --line:#2A262F; --accent:#F08A98; --tint:#2E1820; color-scheme:dark}
 }
-:root[data-theme="dark"]{--bg:#131116; --soft:#1C191F; --ink:#F1EEF3; --muted:#A49DAB; --line:#2A262F; --accent:#F08A98; color-scheme:dark}
+:root[data-theme="dark"]{--bg:#131116; --soft:#1C191F; --ink:#F1EEF3; --muted:#A49DAB; --line:#2A262F; --accent:#F08A98; --tint:#2E1820; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;margin:0}
 .wrap{max-width:1000px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
@@ -201,6 +201,52 @@ dialog.vd .bar button{font:600 .85rem var(--body);color:#F4F0F6;background:trans
   .top .hero{grid-template-columns:minmax(0,1fr);padding-block:8px 48px;gap:12px}
   .brain{order:-1;max-width:260px;justify-self:start}
 }
+
+/* polish pass: rhythm from soft and dark bands, one dark feature panel, quieter lists */
+.stats{padding-block:36px;gap:32px}
+.stats strong{font-size:clamp(1.8rem,3.2vw,2.3rem)}
+.head{margin-bottom:44px}
+.head .eyebrow{color:var(--accent)}
+.head h2{font-size:clamp(1.8rem,3.4vw,2.4rem);margin-top:12px}
+section.band{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax);padding-block:92px;margin-top:104px}
+.feature{background:var(--hero-bg);color:var(--hero-ink);border-radius:22px;padding:36px;gap:40px}
+.feature .media{border-radius:14px}
+.feature .eyebrow{color:var(--hero-accent)}
+.feature h3{font-size:1.9rem;margin-top:10px}
+.feature p.d{color:var(--hero-muted)}
+.feature p.d strong{color:var(--hero-ink)}
+.feature .links a{color:var(--hero-accent)}
+.card .media{box-shadow:0 18px 36px -22px rgba(22,16,26,.45)}
+.card h3{font-size:1.25rem;margin-top:20px}
+.band .card .media{box-shadow:0 18px 36px -22px rgba(22,16,26,.35)}
+.pubs li{padding:18px 16px;margin-inline:-16px;border-top:0;border-radius:14px;transition:background .2s ease}
+.pubs li:last-child{border-bottom:0}
+.pubs li:not(.yr):hover{background:var(--soft)}
+.pubs li.yr{display:flex;align-items:center;gap:18px;padding:34px 16px 10px;font-size:1.5rem;color:var(--accent)}
+.pubs li.yr::after{content:"";flex:1;height:1px;background:var(--line)}
+.pubs li.yr+li{border-top:0}
+.pubs .v{display:inline-block;background:var(--tint);border-radius:999px;padding:3px 12px;font-size:.86rem;margin-bottom:8px}
+.pubs .v small{color:var(--accent);opacity:.8}
+.pubs .th{box-shadow:0 10px 24px -16px rgba(22,16,26,.4)}
+.band .wins li{background:var(--bg);padding:26px 24px}
+.wins b{color:var(--accent);font-size:1.35rem}
+#about .facts{border-top:0;background:var(--soft);border-radius:16px;padding:32px}
+.contact{margin-top:0;border-top:0;background:var(--hero-bg);color:var(--hero-ink);box-shadow:0 0 0 100vmax var(--hero-bg);clip-path:inset(0 -100vmax);padding-block:64px 72px}
+.contact h2{font-size:1.9rem}
+.contact a{color:var(--hero-accent)}
+.contact .mail button{color:var(--hero-ink);border-color:var(--hero-line)}
+.contact a:focus-visible,.contact button:focus-visible{outline-color:var(--hero-accent)}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .feature,.card,.projects,.pubs li:not(.yr),.wins li,#about .facts{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    @keyframes reveal{from{opacity:.2;transform:translateY(28px)}to{opacity:1;transform:none}}
+  }
+}
+@media (max-width:820px){
+  section.band{padding-block:64px;margin-top:72px}
+  .feature{padding:22px;gap:22px}
+  #about .facts{padding:22px}
+}
 </style>
 
 <div class="top">
@@ -291,7 +337,7 @@ dialog.vd .bar button{font:600 .85rem var(--body);color:#F4F0F6;background:trans
     </div>
   </section>
 
-  <section id="software">
+  <section id="software" class="band">
     <div class="head">
       <p class="eyebrow">Open-source software</p>
       <h2>Three MRI pipelines, 100,000+ images processed</h2>
@@ -427,7 +473,7 @@ dialog.vd .bar button{font:600 .85rem var(--body);color:#F4F0F6;background:trans
     </ul>
   </section>
 
-  <section id="grants">
+  <section id="grants" class="band">
     <div class="head">
       <p class="eyebrow">Recent grant wins</p>
       <h2>Research grants I won in 2026</h2>
