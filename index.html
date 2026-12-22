@@ -177,7 +177,8 @@ section{padding-block:104px 0}
 .pubs .th:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 dialog.pd{border:0;padding:0;border-radius:18px;overflow:hidden;width:min(880px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);background:var(--bg);color:var(--ink)}
 dialog.pd::backdrop{background:rgba(10,8,12,.78)}
-dialog.pd .pimg{display:block;width:100%;max-height:58vh;object-fit:contain;background:var(--soft)}
+dialog.pd .pimg{display:block;width:auto;height:auto;max-width:100%;max-height:58vh;margin:0 auto;padding-top:48px;background:transparent}
+dialog.pd{background-image:linear-gradient(var(--soft),var(--soft));background-repeat:no-repeat;background-size:100% 48px}
 dialog.pd .pbody{padding:22px 26px 26px;display:grid;gap:8px}
 dialog.pd .pv{font-family:var(--display);font-weight:700;color:var(--accent);font-size:.95rem}
 dialog.pd h3{font-size:1.25rem;line-height:1.25}
