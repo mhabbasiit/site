@@ -195,7 +195,10 @@ dialog.pd .px{position:absolute;top:22px;right:22px;font:600 .85rem var(--body);
 .avatar{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--hero-line);margin-bottom:22px}
 .aff{font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:.01em;color:var(--hero-accent);margin-top:18px}
 .aff{display:flex;align-items:center;gap:12px}
-.afflogo{height:40px;width:auto;flex:none}
+.roles{display:flex;align-items:center;gap:18px;margin-top:22px}
+.roles .titles{margin-top:0;min-width:0}
+.afflogo{height:86px;width:auto;flex:none}
+@media (max-width:820px){.afflogo{height:64px}.roles{gap:14px}}
 .aff+.titles{margin-top:10px}
 .who{display:flex;align-items:center;gap:22px}
 .who .avatar{margin-bottom:0;flex:none}
@@ -299,12 +302,14 @@ section.band{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-pa
         <img class="avatar" src="img/portrait.jpg" width="112" height="112" alt="Portrait of Mohammad H. Abbasi">
         <h1>Mohammad H. Abbasi, Ph.D.</h1>
       </div>
-      <p class="aff"><img class="afflogo" src="img/SU_tree.png" alt="Stanford University" onerror="this.parentNode.remove()"></p>
-      <ul class="titles">
+      <div class="roles">
+        <img class="afflogo" src="img/SU_tree.png" alt="Stanford University" onerror="this.remove()">
+        <ul class="titles">
         <li><b>Senior Data Scientist</b> <span>Stanford Translational AI Lab</span></li>
         <li><b>Research Infrastructure Lead</b> <span>Stanford AITC</span></li>
         <li><b>Graduate Course Assistant</b> <span>Stanford University</span></li>
       </ul>
+      </div>
       <p class="lede">I work on health AI, multimodal ML, and medical image analysis. I build data preprocessing pipelines, benchmarks, post-training and reasoning methods, and agentic AI systems, so that models can really read medical images.</p>
       <div class="cta">
         <a class="btn solid" href="#work">See my work</a>
